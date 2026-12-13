@@ -139,7 +139,7 @@ export default function PrivacyPage() {
                 parties we use, and where the limits are.
               </p>
 
-              <p className="mt-4 text-sm text-muted-foreground">Last updated: July 2026</p>
+              <p className="mt-4 text-sm text-muted-foreground">Last updated: December 13, 2026</p>
             </section>
 
             <section className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
