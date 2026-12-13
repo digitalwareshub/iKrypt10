@@ -6,8 +6,11 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { redactAnalyticsUrl, shouldLoadAnalytics } from '@/lib/analyticsPolicy';
 
 /**
- * First-party (Vercel) analytics, loaded only on allow-listed marketing
- * pages and with every event redacted. See src/lib/analyticsPolicy.ts.
+ * First-party, cookie-free Vercel Web Analytics on the homepage and
+ * allow-listed public information pages only. Every event URL is redacted.
+ * Speed Insights remains off the homepage, where secret text is entered.
+ * /sent and /s/[id] must never emit analytics events.
+ * See src/lib/analyticsPolicy.ts.
  */
 export default function SiteAnalytics() {
   const pathname = usePathname();
@@ -23,12 +26,15 @@ export default function SiteAnalytics() {
           return url ? { ...event, url } : null;
         }}
       />
-      <SpeedInsights
-        beforeSend={(event) => {
-          const url = redactAnalyticsUrl(event.url);
-          return url ? { ...event, url } : null;
-        }}
-      />
+      {pathname !== '/' && (
+        <SpeedInsights
+          beforeSend={(event) => {
+            const url = redactAnalyticsUrl(event.url);
+            // The SDK may survive SPA navigation; never send homepage performance.
+            return url && new URL(url).pathname !== '/' ? { ...event, url } : null;
+          }}
+        />
+      )}
     </>
   );
 }

@@ -193,9 +193,9 @@ export default function RootLayout({
         <SiteHeader />
         <div className="min-h-screen">{children}</div>
 
-        {/* First-party analytics: allow-listed marketing pages only, every
-            event redacted. Never loads on /, /sent or /s/[id].
-            See src/lib/analyticsPolicy.ts. */}
+        {/* Cookie-free, redacted page views on / and allow-listed public pages.
+            Never report events from /sent or /s/[id]; Speed Insights stays
+            off the homepage. See src/lib/analyticsPolicy.ts. */}
         <SiteAnalytics />
       </body>
     </html>

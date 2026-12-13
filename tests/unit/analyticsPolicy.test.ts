@@ -22,10 +22,10 @@ test('secret routes are recognised', () => {
   }
 });
 
-test('analytics loads only on allow-listed marketing routes', () => {
+test('analytics loads on the homepage and allow-listed marketing routes only', () => {
   assert.equal(shouldLoadAnalytics('/about'), true);
   assert.equal(shouldLoadAnalytics('/blog/password-sharing-mistakes'), true);
-  assert.equal(shouldLoadAnalytics('/'), false);
+  assert.equal(shouldLoadAnalytics('/'), true); // redacted homepage page views
   assert.equal(shouldLoadAnalytics('/sent'), false);
   assert.equal(shouldLoadAnalytics('/s/abc'), false);
   assert.equal(shouldLoadAnalytics('/healthcare'), false); // not allow-listed
@@ -39,8 +39,14 @@ test('redaction strips fragment and query, drops secret routes', () => {
     'https://ikrypt.com/about'
   );
   assert.equal(redactAnalyticsUrl('https://ikrypt.com/s/AAAAAAAAAAAAAAAA#k=secret'), null);
-  assert.equal(redactAnalyticsUrl('https://ikrypt.com/#k=secret'), null);
+  assert.equal(redactAnalyticsUrl('https://ikrypt.com/#k=secret'), 'https://ikrypt.com/');
+  assert.equal(
+    redactAnalyticsUrl('https://ikrypt.com/?token=plaintext#k=decryption-key'),
+    'https://ikrypt.com/'
+  );
   assert.equal(redactAnalyticsUrl('https://ikrypt.com/sent'), null);
+  assert.equal(redactAnalyticsUrl('https://ikrypt.com/s/AAAAAAAAAAAAAAAA#k=decryption-key'), null);
+  assert.equal(redactAnalyticsUrl('https://ikrypt.com/some-new-page?token=x'), null);
   assert.equal(redactAnalyticsUrl('not a url'), null);
 });
 

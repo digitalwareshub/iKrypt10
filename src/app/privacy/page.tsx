@@ -69,7 +69,7 @@ const thirdParties = [
   },
   {
     name: 'Vercel',
-    purpose: 'Provides hosting, CDN, and server-side infrastructure. Vercel Web Analytics and Speed Insights provide aggregate page counts and performance data on guide, blog and information pages only.',
+    purpose: 'Provides hosting, CDN, and server-side infrastructure. Vercel Web Analytics provides aggregate page counts on the homepage and public information pages. Speed Insights runs only on public information pages. Secret confirmation and reveal pages are excluded from analytics reporting.',
   },
   {
     name: 'Upstash',
@@ -281,16 +281,20 @@ export default function PrivacyPage() {
 
                   <div className="mt-5 space-y-4 text-sm leading-7 text-muted-foreground">
                     <p>
-                      The pages where secrets are created, linked or viewed (the homepage, the
-                      confirmation page and every secret link) load no analytics and no
-                      third-party scripts.
+                      The homepage uses cookie-free Vercel Web Analytics to count page visits.
+                      This analytics integration does not record text entered into the secret form,
+                      passwords or decryption keys. We remove all URL query parameters and
+                      fragments before sending page addresses. Speed Insights is not loaded on
+                      the homepage.
                     </p>
 
                     <p>
                       Guide, blog and information pages use Vercel Web Analytics and Speed
-                      Insights for aggregate page counts and performance. They do not use cookies,
-                      and we remove the query string and anything after # from every page
-                      address before it is recorded.
+                      Insights for aggregate page counts and performance, without cookies.
+                      Analytics events are blocked on secret confirmation and reveal pages,
+                      including when visitors navigate there from the homepage. Analytics
+                      scripts can remain in memory after client-side navigation, but their
+                      events for these sensitive routes are discarded.
                     </p>
 
                     <p>

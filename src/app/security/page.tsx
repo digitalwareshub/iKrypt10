@@ -171,11 +171,12 @@ export default function SecurityPage() {
             <section id="analytics" aria-labelledby="analytics-h" className="scroll-mt-24">
               <H2 id="analytics">Analytics and scripts</H2>
               <p className={body}>
-                The pages where a secret is typed, shown or linked (the homepage, the confirmation page and every
-                secret link) load no analytics and no third-party scripts, and use a strict Content Security Policy
-                with per-request nonces. Guides and blog posts use cookie-free Vercel page counts that never include
-                the part of a URL after <code className={code}>#</code> or <code className={code}>?</code>. Our
-                server also keeps daily totals, such as how many secrets were created, with no identifiers attached.
+                The homepage uses cookie-free Vercel Web Analytics for aggregate page counts, with query strings
+                and URL fragments stripped before reporting. It does not capture values entered into the secret
+                form. Speed Insights is not loaded on the homepage. The secret confirmation and reveal pages
+                are excluded from analytics reporting, including after client-side navigation. Sensitive pages
+                use a strict Content Security Policy with per-request nonces. Our server also keeps daily
+                totals, such as how many secrets were created, with no identifiers attached.
               </p>
             </section>
 

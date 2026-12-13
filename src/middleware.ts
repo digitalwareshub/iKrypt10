@@ -40,6 +40,11 @@ export function middleware(request: NextRequest) {
   response.headers.set('Content-Security-Policy', csp);
   // Secret pages must never be cached by browsers or intermediaries.
   response.headers.set('Cache-Control', 'no-store, max-age=0');
+  // A visit to /s/[id] must not leak the secret ID as a referrer if the
+  // visitor later follows a link back to the analytics-enabled homepage.
+  if (request.nextUrl.pathname !== '/') {
+    response.headers.set('Referrer-Policy', 'no-referrer');
+  }
   return response;
 }
 
